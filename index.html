@@ -159,8 +159,9 @@
   .chat-hint .wa-mini{width:14px;height:14px;flex-shrink:0;display:inline-block}
 
   footer{padding:28px 0 48px;color:var(--muted);font-size:13px;text-align:center}
-  footer .contacts{margin-bottom:10px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
   footer a:hover{color:var(--accent)}
+  .vk-share{display:inline-flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:#0077ff;color:#fff;font-weight:600;font-size:14px;text-decoration:none;transition:background .2s}
+  .vk-share:hover{background:#005fc8;color:#fff}
 
   @media (max-width:480px){
     .hero{padding:44px 0 36px}
@@ -297,8 +298,10 @@
 
 <footer>
   <div style="text-align:center; padding-bottom:16px;">
-    <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">Поделиться</div>
-    <div id="vk_like" style="display:inline-block;"></div>
+    <a class="vk-share" href="#" onclick="return false;" id="vkShareBtn">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="width:16px;height:16px"><path d="M13.16 17.5c-5.16 0-8.12-3.54-8.24-9.42h2.59c.08 4-1.96 5.7 3.44 6v-3.15h1.94c1.39.13 2.32.78 2.66 2.06 1.14-.46 2.18-.87 3.42-1.78-1.12 1.53-1.8 1.55-1.28 2.9 1.67.66 3.05 1.76 3.9 3.87h-2.92c-.5-1.6-1.2-2.2-2.3-2.3v2.3h-2.77z"/></svg>
+      Поделиться в VK
+    </a>
   </div>
   <div>Wax and flame · Свечи ручной работы · мастер Тимур</div>
 </footer>
@@ -462,14 +465,11 @@
     starsBtns.forEach(btn=>btn.classList.add('on'));
   });
 
-  // Виджет «Поделиться» от VK
-  function initVKShare(){
-    if(typeof VK !== 'undefined' && VK.Widgets && VK.Widgets.Like){
-      VK.Widgets.Like('vk_like', {});
-    }
-  }
-  if(document.readyState !== 'loading'){ setTimeout(initVKShare, 300); }
-  else { document.addEventListener('DOMContentLoaded', ()=>setTimeout(initVKShare,300)); }
+  // Кнопка «Поделиться в VK»
+  document.getElementById('vkShareBtn').addEventListener('click', ()=>{
+    var shareURL = 'https://vk.com/share.php?url=' + encodeURIComponent(location.href);
+    window.open(shareURL, '_blank', 'noopener,width=650,height=450');
+  });
 </script>
 </body>
 </html>
