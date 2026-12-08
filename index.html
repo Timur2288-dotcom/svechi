@@ -464,12 +464,12 @@
 
   // Виджет «Поделиться» от VK
   function initVKShare(){
-    if(typeof VK !== 'undefined' && VK.Widgets){
-      VK.Widgets.ShareButton('vk_like', {});
+    if(typeof VK !== 'undefined' && VK.Widgets && VK.Widgets.Like){
+      VK.Widgets.Like('vk_like', {});
     }
   }
-  if(document.readyState !== 'loading'){ initVKShare(); }
-  else { document.addEventListener('DOMContentLoaded', initVKShare); }
+  if(document.readyState !== 'loading'){ setTimeout(initVKShare, 300); }
+  else { document.addEventListener('DOMContentLoaded', ()=>setTimeout(initVKShare,300)); }
 </script>
 </body>
 </html>
