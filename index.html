@@ -465,7 +465,7 @@
   // Виджет «Поделиться» от VK
   function initVKShare(){
     if(typeof VK !== 'undefined' && VK.Widgets){
-      VK.Widgets.Share('vk_like', {});
+      VK.Widgets.ShareButton('vk_like', {});
     }
   }
   if(document.readyState !== 'loading'){ initVKShare(); }
